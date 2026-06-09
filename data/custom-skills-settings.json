@@ -1,0 +1,181 @@
+{
+  "customSkillList": {
+    "cus_0": {
+      "label": "Brawn",
+      "ability": "str",
+      "fullKey": "acrobatics",
+      "reference": "",
+      "icon": "",
+      "applied": true
+    },
+    "cus_1": {
+      "label": "Grapple",
+      "ability": "str",
+      "fullKey": "acrobatics",
+      "reference": "",
+      "icon": "",
+      "applied": true
+    },
+    "cus_2": {
+      "label": "Nimbleness",
+      "ability": "dex",
+      "fullKey": "acrobatics",
+      "reference": "",
+      "icon": "",
+      "applied": true
+    },
+    "cus_3": {
+      "label": "Endurance",
+      "ability": "dex",
+      "fullKey": "acrobatics",
+      "reference": "",
+      "icon": "",
+      "applied": true
+    },
+    "cus_4": {
+      "label": "Revelry",
+      "ability": "dex",
+      "fullKey": "acrobatics",
+      "reference": "",
+      "icon": "",
+      "applied": true
+    },
+    "cus_5": {
+      "label": "Tolerance",
+      "ability": "con",
+      "fullKey": "acrobatics",
+      "reference": "",
+      "icon": "",
+      "applied": true
+    },
+    "cus_6": {
+      "label": "Emotional Intelligence",
+      "ability": "cha",
+      "fullKey": "acrobatics",
+      "reference": "",
+      "icon": "",
+      "applied": true
+    },
+    "cus_7": {
+      "label": "Calm Under Fire",
+      "ability": "int",
+      "fullKey": "acrobatics",
+      "reference": "",
+      "icon": "",
+      "applied": true
+    },
+    "cus_8": {
+      "label": "Mana Sensitivity",
+      "ability": "wis",
+      "fullKey": "acrobatics",
+      "reference": "",
+      "icon": "",
+      "applied": true
+    },
+    "cus_9": {
+      "label": "Spiritual Attunment",
+      "ability": "wis",
+      "fullKey": "acrobatics",
+      "reference": "",
+      "icon": "",
+      "applied": true
+    }
+  },
+  "skillNum": 10,
+  "customAbilitiesList": {
+    "cua_0": {
+      "label": "Spirit",
+      "abbreviation": "DND5E.AbilityChaAbbr",
+      "type": "mental",
+      "fullKey": "charisma",
+      "reference": "",
+      "icon": "systems/dnd5e/icons/svg/abilities/charisma.svg",
+      "defaults": {
+        "vehicle": 0
+      },
+      "applied": true
+    },
+    "cua_1": {
+      "label": "Harmony",
+      "abbreviation": "DND5E.AbilityChaAbbr",
+      "type": "mental",
+      "fullKey": "charisma",
+      "reference": "",
+      "icon": "systems/dnd5e/icons/svg/abilities/charisma.svg",
+      "defaults": {
+        "vehicle": 0
+      },
+      "applied": true
+    }
+  },
+  "abilitiesNum": 2,
+  "hiddenAbilities": {
+    "str": false,
+    "dex": false,
+    "con": false,
+    "int": false,
+    "wis": true,
+    "cha": true
+  },
+  "hiddenSkills": {
+    "acr": false,
+    "ani": false,
+    "arc": false,
+    "ath": false,
+    "dec": false,
+    "his": false,
+    "ins": false,
+    "itm": false,
+    "inv": true,
+    "med": false,
+    "nat": false,
+    "prc": false,
+    "prf": false,
+    "per": false,
+    "rel": false,
+    "slt": false,
+    "ste": false,
+    "sur": false,
+    "cus_0": false
+  },
+  "fakeAbilityLabel": {
+    "cua_0": {
+      "label": "Spirit"
+    },
+    "cua_1": {
+      "label": "Harmony"
+    }
+  },
+  "fakeSkillList": {
+    "cus_0": {
+      "label": "Brawn"
+    },
+    "cus_1": {
+      "label": "Grapple"
+    },
+    "cus_2": {
+      "label": "Nimbleness"
+    },
+    "cus_3": {
+      "label": "Endurance"
+    },
+    "cus_4": {
+      "label": "Revelry"
+    },
+    "cus_5": {
+      "label": "Tolerance"
+    },
+    "cus_6": {
+      "label": "Emotional Intelligence"
+    },
+    "cus_7": {
+      "label": "Calm Under Fire"
+    },
+    "cus_8": {
+      "label": "Mana Sensitivity"
+    },
+    "cus_9": {
+      "label": "Spiritual Attunment"
+    }
+  }
+}

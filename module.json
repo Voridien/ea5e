@@ -1,0 +1,78 @@
+{
+  "id": "ea5e",
+  "title": "Eternal Adaption 5th Edition",
+  "description": "Magus class and subclasses, Echolite species, Artemis and Nisha characters, macros, and supporting assets.",
+  "version": "0.1.0",
+  "url": "https://github.com/Voridien/ea5e",
+  "manifest": "https://raw.githubusercontent.com/Voridian/ea5e/main/module.json",
+  "download": "https://github.com/Voridian/ea5e/archive/refs/heads/main.zip",
+  "authors": [
+    {
+      "name": "Voridian"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "relationships": {
+    "requires": [
+      {
+        "id": "dnd5e",
+        "type": "system"
+      },
+      {
+        "id": "dnd5e-custom-skills",
+        "type": "module"
+      },
+      {
+        "id": "magus-rune-manager",
+        "type": "module"
+      }
+    ]
+  },
+  "packs": [
+    {
+      "name": "magus-class",
+      "label": "Magus Class",
+      "path": "packs/magus-class",
+      "type": "Item",
+      "system": "dnd5e"
+    },
+    {
+      "name": "echolite",
+      "label": "Echolite",
+      "path": "packs/echolite",
+      "type": "Item",
+      "system": "dnd5e"
+    },
+    {
+      "name": "macros",
+      "label": "Macros",
+      "path": "packs/macros",
+      "type": "Macro"
+    },
+    {
+      "name": "rollable",
+      "label": "Rollable",
+      "path": "packs/rollable",
+      "type": "RollTable"
+    },
+    {
+      "name": "characters",
+      "label": "Characters",
+      "path": "packs/characters",
+      "type": "Actor",
+      "system": "dnd5e"
+    },
+    {
+      "name": "journal",
+      "label": "Journal",
+      "path": "packs/journal",
+      "type": "JournalEntry"
+    }
+  ],
+  "scripts": [
+  "scripts/setup.js"
+]
+}

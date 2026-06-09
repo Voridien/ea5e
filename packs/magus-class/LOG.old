@@ -1,0 +1,8 @@
+2026/06/09-10:29:54.436 5640 Recovering log #4
+2026/06/09-10:29:54.452 5640 Delete type=0 #4
+2026/06/09-10:29:54.452 5640 Delete type=3 #2
+2026/06/09-10:30:45.891 3d24 Level-0 table #9: started
+2026/06/09-10:30:45.891 3d24 Level-0 table #9: 0 bytes OK
+2026/06/09-10:30:45.901 3d24 Delete type=0 #7
+2026/06/09-10:30:45.924 3d24 Manual compaction at level-0 from '!items!0vfKGfPya8yKzrXK' @ 72057594037927935 : 1 .. '!items.effects!0vfKGfPya8yKzrXK.aRyyicYgZ3wgfswf' @ 0 : 0; will stop at (end)
+2026/06/09-10:30:45.924 3d24 Manual compaction at level-1 from '!items!0vfKGfPya8yKzrXK' @ 72057594037927935 : 1 .. '!items.effects!0vfKGfPya8yKzrXK.aRyyicYgZ3wgfswf' @ 0 : 0; will stop at (end)
