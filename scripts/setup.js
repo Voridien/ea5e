@@ -309,10 +309,37 @@ Hooks.once("ready",()=>safely(async()=>{
   if(!game.modules.get(id)?.active) return warn("EA5E requires 5e Custom Abilities & Skills.");
   const existing=game.settings.get(id,"settings")??{};
   const config=await data("custom-skills-settings");
-  for(const key of ["customSkillList","customAbilitiesList"]){
+  // The dependency seeds slots with localisation keys, even before a GM edits them.
+  // Labels alone cannot prove they are unused. Require explicit GM confirmation.
+  const replacements=[];
+  const conflicts=[];
+  const before=JSON.stringify(existing);
+  for(const [key,seed,slots] of [
+    ["customSkillList","DND5E.SkillAcr",/^cus_[0-4]$/],
+    ["customAbilitiesList","DND5E.AbilityCha",/^cua_[01]$/]
+  ]){
     for(const [k,v] of Object.entries(existing[key]??{})){
-      if(v.label&&v.label!==config[key]?.[k]?.label) return warn("EA5E found existing custom skills. Review settings before importing actors. No changes made.");
+      const next=config[key]?.[k]?.label;
+      if(next && v?.label===next) continue;
+      if(next && slots.test(k) && v?.label===seed){
+        replacements.push(`<li>${esc(k)} · ${esc(seed)} → ${esc(next)}${v.applied?" (active)":""}</li>`);
+      }else if(!next || v?.label || v?.applied){
+        conflicts.push(k);
+      }
     }
+  }
+  if(conflicts.length) return warn("EA5E setup paused. Check these IDs in 5e Custom Abilities & Skills: "+esc(conflicts.join(", "))+". No changes made.");
+  if(replacements.length){
+    const approved=await foundry.applications.api.DialogV2.confirm({
+      window:{title:"EA5E · Install abilities and skills?"},
+      content:`<p>These entries look like default placeholders. EA5E will replace the custom lists with 10 skills and 2 abilities and apply its sheet settings.</p>
+        <ul>${replacements.join("")}</ul><p>Only continue if these slots are unused. Existing actors may use these IDs. No actor data will be migrated. Choose No to leave settings alone.</p>`,
+      rejectClose:false, defaultYes:false
+    });
+    if(approved!==true) return;
+    if(game.settings.get("ea5e","customSkillsInstalled")) return;
+    if(JSON.stringify(game.settings.get(id,"settings")??{})!==before)
+      return warn("EA5E setup paused because settings changed. Refresh to review them again.");
   }
   for(const key of ["hiddenAbilities","hiddenSkills","fakeAbilityLabel","fakeSkillList"]){
     config[key]={...existing[key],...config[key]};
