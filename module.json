@@ -1,32 +1,17 @@
 {
-  "id": "ea5e",
-  "title": "Eternal Adaption 5th Edition",
-  "description": "Martial Techniques, Magus class and subclasses, Echolite species, Artemis and Nisha characters, macros, and supporting assets.",
-  "version": "0.5.0",
-  "url": "https://github.com/Voridien/ea5e",
-  "manifest": "https://raw.githubusercontent.com/Voridien/ea5e/main/module.json",
-  "download": "https://github.com/Voridien/ea5e/archive/refs/heads/main.zip",
+  "id": "ea5e-suite",
+  "title": "EA5E • Complete Suite",
+  "description": "Setup installer only. Leave this disabled in Manage Modules. Enable individual EA5E modules in each world.",
+  "version": "0.1.0",
   "authors": [
     {
-      "name": "Voridian"
+      "name": "Voridien"
     }
   ],
   "compatibility": {
-    "minimum": "14",
-    "verified": "14"
+    "minimum": "14"
   },
   "relationships": {
-    "requires": [
-      {
-        "id": "dnd5e-custom-skills",
-        "type": "module"
-      },
-      {
-        "id": "magus-rune-manager",
-        "type": "module",
-        "manifest": "https://raw.githubusercontent.com/Voridien/magus-rune-manager/main/module.json"
-      }
-    ],
     "systems": [
       {
         "id": "dnd5e",
@@ -35,53 +20,36 @@
           "minimum": "5.3.3"
         }
       }
+    ],
+    "requires": [
+      {
+        "id": "magus-rune-manager",
+        "type": "module",
+        "manifest": "https://raw.githubusercontent.com/Voridien/magus-rune-manager/main/module.json"
+      },
+      {
+        "id": "ea5e",
+        "type": "module",
+        "manifest": "https://raw.githubusercontent.com/Voridien/ea5e/main/module.json"
+      },
+      {
+        "id": "ea5e-equipment",
+        "type": "module",
+        "manifest": "https://raw.githubusercontent.com/Voridien/ea5e-equipment/main/module.json"
+      },
+      {
+        "id": "ea5e-combat",
+        "type": "module",
+        "manifest": "https://raw.githubusercontent.com/Voridien/ea5e-combat/main/module.json"
+      },
+      {
+        "id": "ea5e-skyreach",
+        "type": "module",
+        "manifest": "https://raw.githubusercontent.com/Voridien/ea5e-skyreach/main/module.json"
+      }
     ]
   },
-  "packs": [
-    {
-      "name": "magus-class",
-      "label": "Magus Class",
-      "path": "packs/magus-class",
-      "type": "Item",
-      "system": "dnd5e"
-    },
-    {
-      "name": "echolite",
-      "label": "Echolite",
-      "path": "packs/echolite",
-      "type": "Item",
-      "system": "dnd5e"
-    },
-    {
-      "name": "macros",
-      "label": "Macros",
-      "path": "packs/macros",
-      "type": "Macro"
-    },
-    {
-      "name": "rollable",
-      "label": "Rollable",
-      "path": "packs/rollable",
-      "type": "RollTable"
-    },
-    {
-      "name": "characters",
-      "label": "Characters",
-      "path": "packs/characters",
-      "type": "Actor",
-      "system": "dnd5e"
-    },
-    {
-      "name": "journal",
-      "label": "Journal",
-      "path": "packs/journal",
-      "type": "JournalEntry"
-    }
-  ],
-  "esmodules": [
-    "scripts/setup.js"
-  ],
-  "styles": [
-    "styles/tools.css", "styles/martial.css"
-  ]
+  "url": "https://github.com/Voridien/ea5e/tree/ea5e-suite",
+  "manifest": "https://raw.githubusercontent.com/Voridien/ea5e/ea5e-suite/module.json",
+  "download": "https://github.com/Voridien/ea5e/archive/refs/heads/suite-test-five.zip"
 }
