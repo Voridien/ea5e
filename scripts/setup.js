@@ -1,3 +1,4 @@
+import {registerMartial} from "./martial.js";
 import {registerThemes} from "./themes.js";
 import {ABILITIES,SKILLS,list,signed,mod,trained,check,armor,acUpdate,side,initiative,upgrades} from "./rules.js";
 
@@ -48,7 +49,7 @@ class Panel extends foundry.applications.api.ApplicationV2 {
         });
       } finally {this.working=false;}
     };
-    this.buildPanel(el,run);game.eaTheme?.paint(el,target());
+    this.buildPanel(el,run);game.eaTheme?.paint(el,this.martialActor??target());
     return el;
   }
   _onClose(options){
@@ -62,6 +63,7 @@ class Panel extends foundry.applications.api.ApplicationV2 {
     requestAnimationFrame(()=>result.querySelector("[autofocus]")?.focus());
   }
 }
+const martial=registerMartial(Panel);
 function panel(...args){return new Panel(...args).render({force:true});}
 
 function skills(a){
@@ -239,7 +241,7 @@ function menu(a,turnOnly=false){
       ${turnOnly?"":`<small>Character tools</small><div class="ea-pair">
         ${button("skill","Skill Roll","primary")}${button("runes","Magus Glyphs")}
         ${button("stakes","Raise the Stakes")}${button("journal","Homebrew Rules")}
-        ${button("setAC",game.eaEquipment?"Equipment & AC":"Recalculate AC / AS")}${button("clearAC","Clear AC")}</div>${button("appearance","Appearance")}
+        ${button("setAC",game.eaEquipment?"Equipment & AC":"Recalculate AC / AS")}${button("clearAC","Clear AC")}${button("martial","Martial Techniques","primary")}${button("appearance","Appearance")}</div>
         ${game.user.isGM?`<small>Game Master</small><div class="ea-pair">${game.combat?button("gm","Resolve initiative"):""}${button("upgrade","Update hotbar macros")}</div>`:""}`}
       `;
     };
@@ -285,6 +287,7 @@ function open(id="home",a=target()){
     if(id==="stakes") return stakes(a);
     if(id==="journal") return journal();
     if(!a) return warn("Select a token or assign your character.");
+    if(id==="martial")return martial(a);
     if(id==="runes") return game.magusRuneManager.open(a);
     if(id==="turn") return menu(a,true);
     if(id==="skill") return skills(a);

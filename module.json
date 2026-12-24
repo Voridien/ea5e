@@ -1,11 +1,11 @@
 {
   "id": "ea5e",
   "title": "Eternal Adaption 5th Edition",
-  "description": "Magus class and subclasses, Echolite species, Artemis and Nisha characters, macros, and supporting assets.",
-  "version": "0.4.2",
+  "description": "Martial Techniques, Magus class and subclasses, Echolite species, Artemis and Nisha characters, macros, and supporting assets.",
+  "version": "0.5.0",
   "url": "https://github.com/Voridien/ea5e",
-  "manifest": "https://raw.githubusercontent.com/Voridien/ea5e/main/module.json",
-  "download": "https://github.com/Voridien/ea5e/archive/refs/heads/main.zip",
+  "manifest": "https://raw.githubusercontent.com/Voridien/ea5e/martial-techniques-test/module.json",
+  "download": "https://github.com/Voridien/ea5e/archive/refs/heads/martial-techniques-test.zip",
   "authors": [
     {
       "name": "Voridian"
@@ -82,6 +82,6 @@
     "scripts/setup.js"
   ],
   "styles": [
-    "styles/tools.css"
+    "styles/tools.css", "styles/martial.css"
   ]
 }
