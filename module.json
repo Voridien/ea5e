@@ -2,7 +2,7 @@
   "id": "ea5e",
   "title": "Eternal Adaption 5th Edition",
   "description": "Martial Techniques, Magus class and subclasses, Echolite species, Artemis and Nisha characters, macros, and supporting assets.",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "url": "https://github.com/Voridien/ea5e",
   "manifest": "https://raw.githubusercontent.com/Voridien/ea5e/main/module.json",
   "download": "https://github.com/Voridien/ea5e/archive/refs/heads/main.zip",
@@ -24,7 +24,7 @@
       {
         "id": "magus-rune-manager",
         "type": "module",
-        "manifest": "https://raw.githubusercontent.com/Voridien/magus-rune-manager/main/module.json"
+        "manifest": "https://raw.githubusercontent.com/Voridien/ea5e-magus-rune-manager/main/module.json"
       }
     ],
     "systems": [
