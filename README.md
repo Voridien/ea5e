@@ -11,7 +11,7 @@ Leave **EA5E • Complete Suite disabled** inside each world. Enabling it asks F
 ## Individual manifests
 
 If Setup skips a dependency, use its link here. Each package retains its own updater.
-- [magus-rune-manager](https://raw.githubusercontent.com/Voridien/magus-rune-manager/main/module.json)
+- [magus-rune-manager](https://raw.githubusercontent.com/Voridien/ea5e-magus-rune-manager/main/module.json)
 - [ea5e](https://raw.githubusercontent.com/Voridien/ea5e/main/module.json)
 - [ea5e-equipment](https://raw.githubusercontent.com/Voridien/ea5e-equipment/main/module.json)
 - [ea5e-combat](https://raw.githubusercontent.com/Voridien/ea5e-combat/main/module.json)
@@ -21,7 +21,7 @@ If Setup skips a dependency, use its link here. Each package retains its own upd
 
 ## Test new dependency discovery
 
-Use an isolated Foundry data directory without Spellcraft. Install [five-module starter](https://raw.githubusercontent.com/Voridien/ea5e/suite-test-five/module.json) first, then check the installed Suite is 0.1.0 and points to the regular Suite manifest. Update the Suite to 0.2.0 from Setup. Check whether Foundry offers Spellcraft and whether it stays disabled in your world. A fresh install alone does not prove the updater handles new packages.
+Use an isolated Foundry data directory without Spellcraft. Install [five-module starter](https://raw.githubusercontent.com/Voridien/ea5e/suite-test-five/module.json) first, then check the installed Suite is 0.1.1 and points to the regular Suite manifest. Update the Suite to 0.2.1 from Setup. Check whether Foundry offers Spellcraft and whether it stays disabled in your world. A fresh install alone does not prove the updater handles new packages.
 
 ## Maintenance
 

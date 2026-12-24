@@ -2,7 +2,7 @@
   "id": "ea5e-suite",
   "title": "EA5E • Complete Suite",
   "description": "Setup installer only. Leave this disabled in Manage Modules. Enable individual EA5E modules in each world.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "authors": [
     {
       "name": "Voridien"
@@ -25,7 +25,7 @@
       {
         "id": "magus-rune-manager",
         "type": "module",
-        "manifest": "https://raw.githubusercontent.com/Voridien/magus-rune-manager/main/module.json"
+        "manifest": "https://raw.githubusercontent.com/Voridien/ea5e-magus-rune-manager/main/module.json"
       },
       {
         "id": "ea5e",
