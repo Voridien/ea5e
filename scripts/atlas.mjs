@@ -1,3 +1,4 @@
+import {Market,openMarket} from "./market.mjs";
 import {MOD,DATA_DIR,worldEntry,getState,getScene,synchronize,exportGuides,labelOf} from "./import.mjs";
 const version=()=>game.modules.get(MOD).version;
 const escape=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
@@ -12,8 +13,9 @@ function openJournal(key){
   if(!j)throw Error("Entry missing. Try Repair missing.");
   return j.sheet.render(true);
 }
-const refKeys=["langs","armour"];
-const getRef=k=>refKeys.includes(k)&&labelOf(worldEntry(k)).kind==="reference"?worldEntry(k):undefined;
+const handouts=["langs","armour","home"];
+const refKeys=[...handouts,"gaz","high","deep"];
+const getRef=k=>refKeys.includes(k)&&labelOf(worldEntry(k)).kind===(handouts.includes(k)?"reference":"gazetteer")?worldEntry(k):undefined;
 async function openReference(key,pid){
   const j=getRef(key);
   if(!j)throw Error("Use Sync to add the player references.");
@@ -25,13 +27,13 @@ async function openReference(key,pid){
   if(sheet.rendered&&typeof sheet.goToPage==="function")await sheet.goToPage(pid);
 }
 function refBar(){
-  return refKeys.map(key=>{
+  return handouts.map(key=>{
     const j=getRef(key);
     if(!j)return "";
-    const name=key==="langs"?"Languages":"Armour";
+    const name={langs:"Languages",armour:"Armour",home:"Home & coin"}[key];
     const pdf=j.pages.find(p=>p.type==="pdf");
     const shown=j.ownership.default>=2;
-    return '<div class="aes-handout">'+cmd("reference",name,key==="langs"?"language":"shield-halved",key)+
+    return '<div class="aes-handout">'+cmd("reference",name,({langs:"language",armour:"shield-halved",home:"coins"}[key]||"book"),key)+
       (pdf?cmd("refpage","PDF","file-pdf",key+"|"+pdf.id):"")+
       cmd("refshare","Access",shown?"lock-open":"lock",key)+'</div>';
   }).join("");
@@ -50,7 +52,7 @@ function refSearch(query){
       const plain=p.text?.content?.replace(/@UUID\[[^\]]+\]\{[^}]*\}/g," ").replace(/<[^>]*>/g," ").replace(/&amp;/g,"&")??"";
       const searchable=(p.name+" "+plain).replace(/\s+/g," ").toLowerCase();
       if(code ? (match&&match[1].split("").sort().join("")===code) : searchable.includes(query)){
-        links.push(cmd("refpage",escape(p.name),key==="langs"?"language":"shield-halved",key+"|"+p.id));
+        links.push(cmd("refpage",({high:"Highward · ",deep:"Deepward · ",gaz:"GM · "}[key]||"")+escape(p.name),({langs:"language",armour:"shield-halved",home:"coins"}[key]||"book"),key+"|"+p.id));
       }
     }
   }
@@ -63,7 +65,7 @@ class Atlas extends foundry.applications.api.ApplicationV2 {
   static DEFAULT_OPTIONS={
     id:"aetherys-spirehold-manager",
     classes:["aes-window"],window:{title:"Aetherys | Spirehold Atlas",icon:"fa-solid fa-compass",resizable:true},
-    position:{width:690,height:670}
+    position:{width:760,height:730}
   };
   async _renderHTML(){
     const el=document.createElement("div");el.className="aes-panel";
@@ -83,14 +85,15 @@ class Atlas extends foundry.applications.api.ApplicationV2 {
       return `<article data-entry="${num}"><span class="aes-num">${num}</span><div class="aes-place"><strong>${escape(j.name.replace(/^\d+ • /,""))}</strong><small>${escape(tag)} · ${escape(area)} · ${share}</small></div><div class="aes-tools">${pin?cmd("locate","Pin","location-dot",num):""}${cmd("shop","Guide","book-open",num)}${cmd("gm","GM","key",num)}${cmd("share","Access","user",num)}</div></article>`;
     }).join("");
     el.innerHTML=intro+(ready?`
-      <div class="aes-bar">${cmd("map","View map","map")}${cmd("index","Directory","list")}${cmd("opening","Signup","feather")}${cmd("sync","Sync","arrows-rotate")}${cmd("repair","Repair missing","wrench")}${cmd("export","Export","file-arrow-down")}</div>
-      <div class="aes-info">Edit a shop in <b>Guide</b>. Keep secrets in <b>GM</b>. <b>Access</b> changes the guide’s default audience. Pin locations are editable on the Notes layer.</div>
-      <div class="aes-reference">${refBar()||'<span>Choose Sync to add Languages and Armour.</span>'}</div>
-      <input type="search" placeholder="Search locations, items, languages or armour codes (any order)…" aria-label="Search the atlas and handouts" value="${escape(this.term)}">
+      <div class="aes-bar">${cmd("map","View map","map")}${cmd("index","Directory","list")}${cmd("opening","Signup","feather")}${cmd("market","Market","basket-shopping")}${cmd("sync","Sync","arrows-rotate")}${cmd("repair","Repair missing","wrench")}${cmd("export","Export","file-arrow-down")}</div>
+      <div class="aes-bar aes-notes"><b>GM gazetteer</b>${cmd("reference","Desk","book-open","gaz")}${cmd("reference","Highward","sun","high")}${cmd("reference","Deepward","moon","deep")}${getRef("gaz")?.pages.find(p=>p.type==="pdf")?cmd("refpage","Book PDF","file-pdf","gaz|"+getRef("gaz").pages.find(p=>p.type==="pdf").id):""}</div>
+      <div class="aes-info"><b>Access</b> shares one guide or handout. Players see its stock in <b>Spirehold Market</b>. GM scenes stay separate.</div>
+      <div class="aes-reference">${refBar()||'<span>Choose Sync to install the handouts.</span>'}</div>
+      <input type="search" placeholder="Search shops, gazetteer notes, languages or armour codes…" aria-label="Search the atlas and handouts" value="${escape(this.term)}">
       <div class="aes-results"><div class="aes-ref-hits"></div>${rows}<p class="aes-empty" hidden>No matching locations or reference pages.</p></div>
       <div class="aes-status" role="status">${state.version===version()?"Ready. Sync preserves edited pages and existing pins.":"A new edition is available. Sync to apply it."}</div>
     `:`
-      <div class="aes-start"><h2>Bring the city into this world</h2><p>Import a gridless city scene with 26 linked pins, a directory, local shops, private GM encounters and the signup event <i>One Iron Each</i>.</p><p>Includes <b>Languages of Aetherys</b> and <b>EA5E Armour Specialisations</b> with searchable pages and the original PDFs.</p>
+      <div class="aes-start"><h2>Bring the city into this world</h2><p>Import a gridless city scene with 26 linked pins, a directory, local shops, private GM encounters and the signup event <i>One Iron Each</i>.</p><p>Includes <b>Languages of Aetherys</b> and <b>EA5E Armour Specialisations</b> with searchable pages and the original PDFs. <b>Home and coin</b> gives players both hometown handouts.</p><p>Explore 52 GM notes and the illustrated gazetteer. The Market reads prices from your city guides and respects their sharing settings.</p>
       <p>All journals begin private. Choose Access to reveal a location or handout. The scene will stay inactive until you choose to show it.</p>
       ${cmd("sync","Import Spirehold","map-location-dot")}
       <p>After an update, return here to sync. Your existing map pins, extra pages and changes to local guides stay in place.</p></div>
@@ -114,6 +117,7 @@ class Atlas extends foundry.applications.api.ApplicationV2 {
       const scroll=el.querySelector(".aes-results")?.scrollTop||0;
       try{
         const {aes,n}=b.dataset;
+        if(aes==="market")await openMarket();
         if(aes==="reference"||aes==="refpage"){
           const [key,pid]=n.split("|");await openReference(key,pid);
         }
@@ -139,7 +143,7 @@ class Atlas extends foundry.applications.api.ApplicationV2 {
           setTimeout(()=>URL.revokeObjectURL(link.href),30000);
         }
         if(aes==="share"||aes==="refshare"){
-          const j=aes==="refshare"?getRef(n):worldEntry("poi"+n);
+          const j=aes==="refshare"?(handouts.includes(n)?getRef(n):null):worldEntry("poi"+n);
           if(!j)throw Error("Use Sync or Repair missing before changing access.");
           const target=j.ownership.default>=2?0:2;
           const yes=await foundry.applications.api.DialogV2.confirm({window:{title:target?"Reveal this guide?":"Restrict this guide?"},rejectClose:false,
@@ -184,7 +188,8 @@ Hooks.once("init",()=>{
   game.settings.register(MOD,"atlas",{scope:"world",config:false,type:Object,default:{}});
   game.settings.register(MOD,"lastPrompt",{scope:"client",config:false,type:String,default:""});
   game.settings.registerMenu(MOD,"manage",{name:"Spirehold Atlas",label:"Open Spirehold",hint:"Import or update this world, search shops and manage map pins.",icon:"fa-solid fa-compass",type:Atlas,restricted:true});
-  game.modules.get(MOD).api={open,synchronize};
+  game.settings.registerMenu(MOD,"market",{name:"Spirehold Market",label:"Browse the market",hint:"Look up goods and services at shared locations and plan a shopping list.",icon:"fa-solid fa-basket-shopping",type:Market,restricted:false});
+  game.modules.get(MOD).api={open,synchronize,openMarket};
 });
 Hooks.once("ready",async()=>{
   if(!game.user.isGM)return;

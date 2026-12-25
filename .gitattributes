@@ -1,3 +1,4 @@
 packs/** -text
 *.png -text
 *.pdf -text
+*.jpg -text

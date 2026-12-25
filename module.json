@@ -1,13 +1,13 @@
 {
   "id": "aetherys-spirehold",
   "title": "Aetherys | Spirehold Atlas",
-  "description": "The interactive city of Spirehold, GM encounters, One Iron Each and two player references. Open the atlas in Configure Settings to import or sync. Journals start restricted until you share them.",
+  "description": "Spirehold, with 26 city guides, illustrations and private encounters, One Iron Each, the Twin Isles gazetteer, shared shopping lists and character references. Use Configure Settings to import or sync the atlas.",
   "authors": [
     {
       "name": "Aetherys Campaign"
     }
   ],
-  "version": "1.1.0",
+  "version": "1.2.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14",
@@ -52,6 +52,17 @@
         "TRUSTED": "NONE",
         "ASSISTANT": "OBSERVER"
       }
+    },
+    {
+      "name": "gazetteer",
+      "label": "Aetherys • Gazetteer & GM notes",
+      "type": "JournalEntry",
+      "path": "packs/gazetteer",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OBSERVER"
+      }
     }
   ],
   "packFolders": [
@@ -62,7 +73,8 @@
       "packs": [
         "city",
         "keeper",
-        "reference"
+        "reference",
+        "gazetteer"
       ]
     }
   ],

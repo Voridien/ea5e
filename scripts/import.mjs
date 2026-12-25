@@ -7,7 +7,7 @@ export const worldEntry=key=>game.journal.get(idFor(key));
 export const getState=()=>foundry.utils.deepClone(game.settings.get(MOD,"atlas"));
 export const getScene=(s=getState())=>game.scenes.get(s.sceneId??"")??game.scenes.find(v=>labelOf(v).plan==="spirehold");
 export function worldText(html){
-  return html.replace(/@UUID\[Compendium\.aetherys-spirehold\.(city|keeper|reference)\.JournalEntry\.([a-zA-Z0-9]{16}(?:\.JournalEntryPage\.[a-zA-Z0-9]{16})?)\]/g,"@UUID[JournalEntry.$2]");
+  return html.replace(/@UUID\[Compendium\.aetherys-spirehold\.(city|keeper|reference|gazetteer)\.JournalEntry\.([a-zA-Z0-9]{16}(?:\.JournalEntryPage\.[a-zA-Z0-9]{16})?)\]/g,"@UUID[JournalEntry.$2]");
 }
 // Detect edits to a whole page including the title, HTML, format and inline links.
 // Two small checksums, independent of the server's normalisation on creation.
@@ -46,22 +46,28 @@ export function pinData(scene,document,source){
     fontSize:33,textColor:"#fff5de",textAnchor:1,flags:{[MOD]:{num,key}}};
 }
 export async function catalogue(){
-  const names=["city","keeper","reference"];
+  const names=["city","keeper","reference","gazetteer"];
   const docs=(await Promise.all(names.map(async name=>{
     const pack=game.packs.get(MOD+"."+name);
     if(!pack)throw Error("Missing "+name+" pack. Check Data/modules/"+MOD+"/packs and restart Foundry.");
     const originals=await pack.getDocuments();
-    if(originals.length<(name==="reference"?2:27))throw Error("The "+name+" compendium appears incomplete. Restore the full module before importing.");
+    if(originals.length<(["reference","gazetteer"].includes(name)?3:27))throw Error("The "+name+" compendium appears incomplete. Restore the full module before importing.");
     const all=originals.map(d=>d.toObject());
     for(const d of all){
       const meta=labelOf(d);
-      if(!meta.key||meta.kind!==name||d._id!==idFor(meta.key)||!d.pages.length||d.pages.some(p=>p.type==="pdf" ? (name!=="reference"||![DATA_DIR+"/reference/languages.pdf",DATA_DIR+"/reference/armour.pdf"].includes(p.src)) : p.type!=="text"||!p.text?.content))
+      if(!meta.key||meta.kind!==name||d._id!==idFor(meta.key)||!d.pages.length||d.pages.some(p=>p.type==="pdf" ? !({langs:"languages",armour:"armour",gaz:"gazetteer"}[meta.key]&&p.src===DATA_DIR+"/reference/"+({langs:"languages",armour:"armour",gaz:"gazetteer"}[meta.key])+".pdf") : p.type!=="text"||!p.text?.content))
         throw Error("The source entry "+d.name+" needs an intact module pack.");
       if(meta.kind==="city"&&meta.num&&(!Number.isFinite(meta.x)||!Number.isFinite(meta.y)))throw Error("Missing coordinates for "+d.name);
     }
     if(name==="reference")for(const [key,min] of [["langs",4],["armour",22]]){
       const doc=all.find(d=>labelOf(d).key===key);
       if(!doc||doc.pages.length<min||!doc.pages.some(p=>p.type==="pdf"))throw Error("The reference pack is incomplete. Check the installation.");
+    }
+    const required=name==="gazetteer"?{high:26,deep:26,gaz:4}:name==="reference"?{home:3}
+      : Object.fromEntries(Array.from({length:26},(_,i)=>[ (name==="city"?"poi":"gm")+String(i+1).padStart(2,"0"), name==="city"?3:2]));
+    for(const [k,n] of Object.entries(required)){
+      const doc=all.find(d=>labelOf(d).key===k);
+      if(!doc||doc.pages.length<n||(k==="gaz"&&!doc.pages.some(p=>p.type==="pdf")))throw Error("Incomplete "+name+" pack. Replace the module folder before syncing.");
     }
     return all;
   }))).flat();
@@ -96,6 +102,7 @@ export async function synchronize({repair=false}={}){
       city:await folder("city","JournalEntry","Spirehold • City guide","#12575b",state),
       keeper:await folder("keeper","JournalEntry","Spirehold • GM only","#893a27",state),
       reference:await folder("reference","JournalEntry","Aetherys • Player references","#976521",state),
+      gazetteer:await folder("gazetteer","JournalEntry","Aetherys • Gazetteer · GM only","#684265",state),
       map:await folder("map","Scene","Aetherys • Maps","#12575b",state)};
     for(const d of src){
       if(game.journal.get(d._id))continue;
