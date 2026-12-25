@@ -2,7 +2,7 @@
   "id": "ea5e-suite",
   "title": "EA5E • Complete Suite",
   "description": "Setup installer only. Leave this disabled in Manage Modules. Enable individual EA5E modules in each world.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "authors": [
     {
       "name": "Voridien"
@@ -51,6 +51,11 @@
         "id": "ea5e-spellcraft",
         "type": "module",
         "manifest": "https://raw.githubusercontent.com/Voridien/ea5e-spellcraft/main/module.json"
+      },
+      {
+        "id": "aetherys-spirehold",
+        "type": "module",
+        "manifest": "https://raw.githubusercontent.com/Voridien/ea5e/aetherys-spirehold/module.json"
       }
     ]
   },

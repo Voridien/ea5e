@@ -17,11 +17,16 @@ If Setup skips a dependency, use its link here. Each package retains its own upd
 - [ea5e-combat](https://raw.githubusercontent.com/Voridien/ea5e-combat/main/module.json)
 - [ea5e-skyreach](https://raw.githubusercontent.com/Voridien/ea5e-skyreach/main/module.json)
 - [ea5e-spellcraft](https://raw.githubusercontent.com/Voridien/ea5e-spellcraft/main/module.json)
+- [Aetherys | Spirehold Atlas](https://raw.githubusercontent.com/Voridien/ea5e/aetherys-spirehold/module.json)
 - [5e Custom Abilities & Skills](https://foundryvtt.com/packages/dnd5e-custom-skills)
+
+## Spirehold Atlas
+
+Enable the Atlas separately. One GM should back up the world and use Import Spirehold or Sync in the Atlas settings. Avoid Import All. The source includes GM spoilers. Journal permissions apply inside Foundry only. All package files are public.
 
 ## Test new dependency discovery
 
-Use an isolated Foundry data directory without Spellcraft. Install [five-module starter](https://raw.githubusercontent.com/Voridien/ea5e/suite-test-five/module.json) first, then check the installed Suite is 0.1.1 and points to the regular Suite manifest. Update the Suite to 0.2.1 from Setup. Check whether Foundry offers Spellcraft and whether it stays disabled in your world. A fresh install alone does not prove the updater handles new packages.
+Use an isolated Foundry data directory without Spellcraft. Install [five-module starter](https://raw.githubusercontent.com/Voridien/ea5e/suite-test-five/module.json) first, then check the installed Suite is 0.1.1 and points to the regular Suite manifest. Update the Suite to 0.2.2 from Setup. Check whether Foundry offers Spellcraft and the Atlas and whether it stays disabled in your world. A fresh install alone does not prove the updater handles new packages.
 
 ## Maintenance
 
